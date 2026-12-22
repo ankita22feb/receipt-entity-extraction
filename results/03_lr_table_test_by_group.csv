@@ -1,0 +1,10 @@
+group,model,COMPANY,ADDRESS,DATE,TOTAL,all fields,all 4,all fields (close),all 4 (close),receipts
+near-copy,text only,100.0,90.4,99.2,99.2,97.2,88.8,99.6,98.4,125
+near-copy,text + position,99.2,90.4,99.2,99.2,97.0,88.0,99.4,97.6,125
+near-copy,text + position + lines,99.2,90.4,99.2,99.2,97.0,88.0,99.4,97.6,125
+same shop,text only,93.9,81.7,99.2,96.9,92.9,74.8,97.3,90.1,131
+same shop,text + position,93.1,81.7,99.2,96.9,92.7,74.8,97.1,90.1,131
+same shop,text + position + lines,93.1,80.2,99.2,96.9,92.4,73.3,96.4,87.8,131
+new shop,text only,71.4,63.7,96.7,96.7,82.1,40.7,87.9,60.4,91
+new shop,text + position,74.7,68.1,96.7,96.7,84.1,47.3,90.7,65.9,91
+new shop,text + position + lines,64.8,69.2,96.7,96.7,81.9,41.8,88.5,60.4,91

@@ -1,0 +1,4 @@
+model,COMPANY,ADDRESS,DATE,TOTAL,all fields,all 4,all fields (close),all 4 (close),receipts
+text only,90.2,80.1,98.6,97.7,91.6,70.9,95.7,85.3,347
+text + position,90.5,81.3,98.6,97.7,92.0,72.3,96.3,86.5,347
+text + position + lines,87.9,81.0,98.6,97.7,91.3,70.3,95.4,84.1,347

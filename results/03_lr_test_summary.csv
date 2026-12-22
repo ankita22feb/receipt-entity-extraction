@@ -1,0 +1,9 @@
+,text only,text only,text + position,text + position,text + position + lines,text + position + lines
+,exact,close,exact,close,exact,close
+field,,,,,,
+COMPANY,90.2,92.2,90.5,92.2,87.9,89.6
+ADDRESS,80.1,94.2,81.3,96.5,81.0,95.7
+DATE,98.6,98.6,98.6,98.6,98.6,98.6
+TOTAL,97.7,97.7,97.7,97.7,97.7,97.7
+ALL FIELDS,91.6,95.7,92.0,96.3,91.3,95.4
+ALL 4 CORRECT,70.9,85.3,72.3,86.5,70.3,84.1

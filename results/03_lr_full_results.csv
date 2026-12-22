@@ -1,0 +1,16 @@
+split,model,group,COMPANY,ADDRESS,DATE,TOTAL,all fields,all 4,all fields (close),all 4 (close),receipts
+val,text only,ALL,73.0,74.6,100.0,92.1,84.9,52.4,88.5,63.5,63
+val,text + position,ALL,68.3,69.8,100.0,92.1,82.5,50.8,86.9,61.9,63
+val,text + position + lines,ALL,74.6,73.0,100.0,92.1,84.9,55.6,89.7,69.8,63
+test,text only,ALL,90.2,80.1,98.6,97.7,91.6,70.9,95.7,85.3,347
+test,text + position,ALL,90.5,81.3,98.6,97.7,92.0,72.3,96.3,86.5,347
+test,text + position + lines,ALL,87.9,81.0,98.6,97.7,91.3,70.3,95.4,84.1,347
+test,text only,near-copy,100.0,90.4,99.2,99.2,97.2,88.8,99.6,98.4,125
+test,text + position,near-copy,99.2,90.4,99.2,99.2,97.0,88.0,99.4,97.6,125
+test,text + position + lines,near-copy,99.2,90.4,99.2,99.2,97.0,88.0,99.4,97.6,125
+test,text only,same shop,93.9,81.7,99.2,96.9,92.9,74.8,97.3,90.1,131
+test,text + position,same shop,93.1,81.7,99.2,96.9,92.7,74.8,97.1,90.1,131
+test,text + position + lines,same shop,93.1,80.2,99.2,96.9,92.4,73.3,96.4,87.8,131
+test,text only,new shop,71.4,63.7,96.7,96.7,82.1,40.7,87.9,60.4,91
+test,text + position,new shop,74.7,68.1,96.7,96.7,84.1,47.3,90.7,65.9,91
+test,text + position + lines,new shop,64.8,69.2,96.7,96.7,81.9,41.8,88.5,60.4,91
