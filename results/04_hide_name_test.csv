@@ -1,0 +1,4 @@
+version,LR,BiLSTM v1,BiLSTM v2
+normal,77.8,77.8,77.8
+"name hidden, suffix kept",69.8,76.2,71.4
+name fully hidden,60.3,60.3,66.7

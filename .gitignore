@@ -13,3 +13,4 @@ models/
 .vscode/
 .DS_Store
 Thumbs.db
+kaggle_upload/
