@@ -255,3 +255,89 @@ def group_table(res):
     t.loc["ALL FIELDS"] = res.groupby("test_group").exact.mean() * 100
     t.loc["ALL 4 CORRECT"] = res.groupby(["test_group", "rid"]).exact.all().groupby("test_group").mean() * 100
     return t.round(1)
+
+# ---------------------------------------------------------------- preprocessing (notebook 02, copied unchanged)
+# Used to turn OCR output into exactly the same receipt format as the training data.
+def read_boxes(path):
+    """Box file -> list of {'text', 'box':[xmin, ymin, xmax, ymax]}"""
+    lines = []
+    for raw in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        parts = raw.strip().split(",", 8)
+        if len(parts) < 9 or not parts[8].strip():
+            continue
+        try:
+            c = list(map(int, parts[:8]))
+        except ValueError:
+            continue
+        xs, ys = c[0::2], c[1::2]
+        lines.append({"text": parts[8].strip(), "box": [min(xs), min(ys), max(xs), max(ys)]})
+    return lines
+
+def same_row(a, b):
+    """True if two boxes overlap vertically by at least half of the smaller height."""
+    ov = min(a[3], b[3]) - max(a[1], b[1])
+    return ov > 0.5 * min(a[3] - a[1], b[3] - b[1])
+
+def reading_order(lines):
+    """Sort lines top-to-bottom; lines on (almost) the same row go left-to-right."""
+    if not lines:
+        return lines
+    lines = sorted(lines, key=lambda l: (l["box"][1] + l["box"][3]) / 2)
+    rows, cur = [], [lines[0]]
+    for l in lines[1:]:
+        prev = cur[-1]["box"]
+        if (l["box"][1] + l["box"][3]) / 2 - (prev[1] + prev[3]) / 2 < 0.5 * (prev[3] - prev[1]):
+            cur.append(l)
+        else:
+            rows.append(cur); cur = [l]
+    rows.append(cur)
+    return [l for row in rows for l in sorted(row, key=lambda l: l["box"][0])]
+
+def split_words(line):
+    """Split a line into words; estimate each word's box from its character position."""
+    text, (x0, y0, x1, y1) = line["text"], line["box"]
+    n = max(len(text), 1)
+    return [{"text": m.group(),
+             "box": [x0 + (x1 - x0) * m.start() / n, y0, x0 + (x1 - x0) * m.end() / n, y1]}
+            for m in re.finditer(r"\S+", text)]
+
+def normalize_box(box, W, H):
+    """Pixel box -> 0..1000 scale (the scale LayoutLMv3 uses)."""
+    x0, y0, x1, y1 = box
+    return [int(np.clip(1000 * x0 / W, 0, 1000)), int(np.clip(1000 * y0 / H, 0, 1000)),
+            int(np.clip(1000 * x1 / W, 0, 1000)), int(np.clip(1000 * y1 / H, 0, 1000))]
+
+def word_shape_nb02(w):
+    """Exactly as in notebook 02 (the training data's shapes were made with this).
+    Note: digits first become 'd' and then the lower-case rule turns them into 'x', so '9.00' -> 'x.xx'."""
+    s = re.sub(r"[A-Z]", "X", re.sub(r"[a-z]", "x", re.sub(r"\d", "d", w)))
+    return re.sub(r"(.)\1{3,}", r"\1\1\1", s)
+
+def row_ids_of(lines, words):
+    """add_row_ids from notebook 02: words whose LINE boxes share a visual row get the same row number."""
+    rows, row_of_line = [], {}
+    for li, line in enumerate(lines):
+        for ri, rep in enumerate(rows):
+            if same_row(line["box"], rep):
+                row_of_line[li] = ri
+                rep[1] = min(rep[1], line["box"][1]); rep[3] = max(rep[3], line["box"][3])
+                break
+        else:
+            row_of_line[li] = len(rows)
+            rows.append(list(line["box"]))
+    return [row_of_line[w["line_id"]] for w in words]
+
+def lines_to_record(rid, lines, W, H, uppercase=False, **extra):
+    """Text lines with pixel boxes (from a box file or from OCR) -> receipt record in the training format."""
+    lines = [{"text": l["text"].upper() if uppercase else l["text"], "box": list(l["box"])} for l in lines]
+    lines = [l for l in lines if l["text"].strip()]
+    lines = reading_order(lines)
+    words = []
+    for li, line in enumerate(lines):
+        for w in split_words(line):
+            words.append({"text": w["text"], "box_norm": normalize_box(w["box"], W, H), "line_id": li})
+    return {"id": rid, "width": W, "height": H,
+            "words": [w["text"] for w in words], "boxes": [w["box_norm"] for w in words],
+            "line_ids": [w["line_id"] for w in words], "row_ids": row_ids_of(lines, words),
+            "shapes": [word_shape_nb02(w["text"]) for w in words], "tags": ["O"] * len(words),
+            "sample_weight": 1.0, **extra}
