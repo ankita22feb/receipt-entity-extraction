@@ -1,0 +1,9 @@
+model,group,COMPANY,ADDRESS,DATE,TOTAL,all fields,all 4
+"Model 3 (full, 3 seeds)",ALL,93.9,81.8,99.1,96.8,92.9,74.1
+"Model 3 (full, 3 seeds)",near-copy,100.0,88.8,99.2,99.2,96.8,87.2
+"Model 3 (full, 3 seeds)",new shop,84.6,72.5,97.8,93.4,87.1,53.8
+"Model 3 (full, 3 seeds)",same shop,94.7,81.7,100.0,96.9,93.3,75.6
+BiLSTM + LR (app),ALL,93.7,83.3,99.1,97.4,93.4,75.2
+BiLSTM + LR (app),near-copy,100.0,90.4,99.2,99.2,97.2,88.8
+BiLSTM + LR (app),new shop,83.5,73.6,97.8,94.5,87.4,53.8
+BiLSTM + LR (app),same shop,94.7,83.2,100.0,97.7,93.9,77.1
