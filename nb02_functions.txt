@@ -1,0 +1,109 @@
+# ===== read_boxes =====
+
+def read_boxes(path):
+    """Box file -> list of {'text', 'box':[xmin, ymin, xmax, ymax]}"""
+    lines = []
+    for raw in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        parts = raw.strip().split(",", 8)
+        if len(parts) < 9 or not parts[8].strip():
+            continue
+        try:
+            c = list(map(int, parts[:8]))
+        except ValueError:
+            continue
+        xs, ys = c[0::2], c[1::2]
+        lines.append({"text": parts[8].strip(), "box": [min(xs), min(ys), max(xs), max(ys)]})
+    return lines
+
+# ===== norm =====
+
+def norm(s):
+    """Uppercase + single spaces (for fair comparisons)."""
+    return re.sub(r"\s+", " ", str(s).upper()).strip()
+
+# ===== same_row =====
+
+def same_row(a, b):
+    """True if two boxes overlap vertically by at least half of the smaller height."""
+    ov = min(a[3], b[3]) - max(a[1], b[1])
+    return ov > 0.5 * min(a[3] - a[1], b[3] - b[1])
+
+# ===== reading_order =====
+
+def reading_order(lines):
+    """Sort lines top-to-bottom; lines on (almost) the same row go left-to-right."""
+    if not lines:
+        return lines
+    lines = sorted(lines, key=lambda l: (l["box"][1] + l["box"][3]) / 2)
+    rows, cur = [], [lines[0]]
+    for l in lines[1:]:
+        prev = cur[-1]["box"]
+        if (l["box"][1] + l["box"][3]) / 2 - (prev[1] + prev[3]) / 2 < 0.5 * (prev[3] - prev[1]):
+            cur.append(l)
+        else:
+            rows.append(cur); cur = [l]
+    rows.append(cur)
+    return [l for row in rows for l in sorted(row, key=lambda l: l["box"][0])]
+
+# ===== split_words =====
+
+def split_words(line):
+    """Split a line into words; estimate each word's box from its character position."""
+    text, (x0, y0, x1, y1) = line["text"], line["box"]
+    n = max(len(text), 1)
+    return [{"text": m.group(),
+             "box": [x0 + (x1 - x0) * m.start() / n, y0, x0 + (x1 - x0) * m.end() / n, y1]}
+            for m in re.finditer(r"\S+", text)]
+
+# ===== normalize_box =====
+
+def normalize_box(box, W, H):
+    """Pixel box -> 0..1000 scale (the scale LayoutLMv3 uses)."""
+    x0, y0, x1, y1 = box
+    return [int(np.clip(1000 * x0 / W, 0, 1000)), int(np.clip(1000 * y0 / H, 0, 1000)),
+            int(np.clip(1000 * x1 / W, 0, 1000)), int(np.clip(1000 * y1 / H, 0, 1000))]
+
+# ===== build_receipt =====
+
+def build_receipt(split, box_path):
+    """One receipt -> lines in reading order + words with pixel and normalised boxes."""
+    rid = box_path.stem
+    img_path = SROIE / split / "img" / f"{rid}.jpg"
+    W, H = Image.open(img_path).size
+    lines = reading_order(read_boxes(box_path))
+    words = []
+    for li, line in enumerate(lines):
+        for w in split_words(line):
+            words.append({"text": w["text"], "box": w["box"],
+                          "box_norm": normalize_box(w["box"], W, H), "line_id": li})
+    return {"id": rid, "split": split, "image": str(img_path.relative_to(ROOT)),
+            "width": W, "height": H, "lines": lines, "words": words,
+            "entities": read_entities(SROIE / split / "entities" / f"{rid}.txt")}
+
+# ===== word_shape =====
+
+def word_shape(w):
+    """'9.00' -> 'd.dd', 'TOTAL' -> 'XXX', 'Sdn' -> 'Xxx' (runs longer than 3 are shortened to 3)."""
+    s = re.sub(r"[A-Z]", "X", re.sub(r"[a-z]", "x", re.sub(r"\d", "d", w)))
+    return re.sub(r"(.)\1{3,}", r"\1\1\1", s)
+
+# ===== add_row_ids =====
+
+def add_row_ids(r):
+    """Words whose LINE boxes share a visual row get the same row number (top-to-bottom)."""
+    rows, row_of_line = [], {}
+    for li, line in enumerate(r["lines"]):
+        for ri, rep in enumerate(rows):
+            if same_row(line["box"], rep):
+                row_of_line[li] = ri
+                rep[1] = min(rep[1], line["box"][1]); rep[3] = max(rep[3], line["box"][3])
+                break
+        else:
+            row_of_line[li] = len(rows)
+            rows.append(list(line["box"]))
+    return [row_of_line[w["line_id"]] for w in r["words"]]
+
+# ===== receipt_string =====
+
+def receipt_string(r):
+    return " ".join(norm(l["text"]) for l in r["lines"])
