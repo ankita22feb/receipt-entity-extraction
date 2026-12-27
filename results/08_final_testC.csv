@@ -1,0 +1,17 @@
+app,text,group,COMPANY,ADDRESS,DATE,TOTAL,all fields,all 4,all fields (close)
+current,test_ocr,ALL,75.8,62.8,94.5,92.2,81.3,45.5,93.2
+current,test_ocr,near-copy,80.8,76.0,98.4,95.2,87.6,60.0,96.0
+current,test_ocr,new shop,64.8,53.8,90.1,84.6,73.4,27.5,87.9
+current,test_ocr,same shop,78.6,56.5,93.9,94.7,80.9,44.3,94.1
+current,test,ALL,93.7,83.3,99.1,97.4,93.4,75.2,97.6
+current,test,near-copy,100.0,90.4,99.2,99.2,97.2,88.8,99.6
+current,test,new shop,83.5,73.6,97.8,94.5,87.4,53.8,93.7
+current,test,same shop,94.7,83.2,100.0,97.7,93.9,77.1,98.3
+OCR-trained,test_ocr,ALL,78.1,62.0,94.5,93.4,82.0,47.0,93.4
+OCR-trained,test_ocr,near-copy,84.0,76.0,98.4,96.0,88.6,62.4,96.2
+OCR-trained,test_ocr,new shop,67.0,51.6,89.0,87.9,73.9,29.7,88.5
+OCR-trained,test_ocr,same shop,80.2,55.7,94.7,94.7,81.3,44.3,94.3
+OCR-trained,test,ALL,93.4,83.0,99.4,98.6,93.6,76.1,97.8
+OCR-trained,test,near-copy,100.0,90.4,99.2,99.2,97.2,88.8,99.6
+OCR-trained,test,new shop,83.5,72.5,98.9,97.8,88.2,56.0,94.8
+OCR-trained,test,same shop,93.9,83.2,100.0,98.5,93.9,77.9,98.3
