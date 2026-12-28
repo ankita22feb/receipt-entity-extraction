@@ -1,0 +1,7 @@
+system,vs,diff (all fields),95% CI,verdict
+LR,BiLSTM-CRF + LR,-2.1,"[-3.03, -1.22]",worse
+BiLSTM-CRF (3 seeds),BiLSTM-CRF + LR,-0.9,"[-1.44, -0.36]",worse
+Model 3: CNN + attention (3 seeds),BiLSTM-CRF + LR,-0.4,"[-1.01, +0.14]",tie
+LayoutLMv3 (3 seeds),BiLSTM-CRF + LR,-0.3,"[-1.08, +0.50]",tie
+LayoutLMv3 + LR,BiLSTM-CRF + LR,-0.1,"[-0.79, +0.50]",tie
+LMv3 + BiLSTM + LR (observation only),BiLSTM-CRF + LR,0.3,"[-0.22, +0.86]",tie

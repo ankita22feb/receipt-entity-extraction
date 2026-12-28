@@ -1,0 +1,8 @@
+system,COMPANY,ADDRESS,DATE,TOTAL,all fields,all 4,all fields (close),near-copy (all fields),new shop (all fields),same shop (all fields)
+LR,87.9,81.0,98.6,97.7,91.3,70.3,95.4,97.0,81.9,92.4
+BiLSTM-CRF (3 seeds),92.8,81.8,99.4,96.0,92.5,72.3,97.0,96.6,85.7,93.3
+BiLSTM-CRF + LR,93.7,83.3,99.1,97.4,93.4,75.2,97.6,97.2,87.4,93.9
+Model 3: CNN + attention (3 seeds),93.9,81.8,99.1,96.8,92.9,74.1,97.4,96.8,87.1,93.3
+LayoutLMv3 (3 seeds),92.8,82.4,99.4,97.7,93.1,75.2,97.3,97.0,86.0,94.3
+LayoutLMv3 + LR,91.9,83.6,99.4,98.0,93.2,75.2,97.3,97.2,86.3,94.3
+LMv3 + BiLSTM + LR (observation only),93.1,83.9,99.4,98.3,93.7,76.7,97.8,97.2,87.9,94.3

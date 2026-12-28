@@ -1,0 +1,4 @@
+system,COMPANY,ADDRESS,DATE,TOTAL,all fields,all 4,all fields (close),near-copy (all fields),new shop (all fields),same shop (all fields)
+OCR → BiLSTM + LR (dataset-trained) + digit fix,75.8,62.8,94.5,92.2,81.3,45.5,93.2,87.6,73.4,80.9
+OCR → BiLSTM + LR (OCR-trained) = APP,78.1,62.0,94.5,93.4,82.0,47.0,93.4,88.6,73.9,81.3
+Qwen3-VL-2B zero-shot (photo directly),80.4,68.6,96.5,91.6,84.3,52.7,91.6,91.8,76.6,82.4

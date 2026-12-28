@@ -1,0 +1,7 @@
+model,parameters,runs on,time / receipt,licence
+LR (TF-IDF + features),0.23 M,CPU,< 0.1 s (+ OCR),own code
+BiLSTM-CRF + LR (the app),0.6 M + LR,CPU,"< 0.5 s (+ OCR ~15–23 s, measured)",own code
+Model 3 (word CNN + attention),0.95 M,CPU (needs word crops),~1 s (+ OCR),own code
+LayoutLMv3-base,133 M,GPU (slow on CPU),~1 s on GPU (+ OCR),CC BY-NC-SA (non-commercial)
+"Qwen3-VL-2B, zero-shot",~2 B,GPU,"6.3 s on a T4 GPU (measured), no OCR needed",Apache 2.0
+PaddleOCR PP-OCRv5 mobile (en),small,CPU,~15–23 s on a laptop CPU (measured),Apache 2.0

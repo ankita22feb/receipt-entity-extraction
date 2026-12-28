@@ -1,0 +1,10 @@
+setting,system,precision,recall,F1,answered (%)
+dataset text,LR,91.3,91.3,91.3,100.0
+dataset text,BiLSTM-CRF (3 seeds),92.5,92.5,92.5,100.0
+dataset text,BiLSTM-CRF + LR,93.4,93.4,93.4,100.0
+dataset text,Model 3: CNN + attention (3 seeds),92.9,92.9,92.9,100.0
+dataset text,LayoutLMv3 (3 seeds),93.1,93.1,93.1,100.0
+dataset text,LayoutLMv3 + LR,93.2,93.2,93.2,100.0
+photo,OCR → BiLSTM + LR (dataset-trained) + digit fix,81.3,81.3,81.3,100.0
+photo,OCR → BiLSTM + LR (OCR-trained) = APP,82.0,82.0,82.0,100.0
+photo,Qwen3-VL-2B zero-shot (photo directly),84.3,84.3,84.3,100.0

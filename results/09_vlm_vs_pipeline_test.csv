@@ -1,0 +1,9 @@
+system,group,COMPANY,ADDRESS,DATE,TOTAL,all fields,all 4,all fields (close)
+OCR pipeline,ALL,78.1,62.0,94.5,93.4,82.0,47.0,93.4
+OCR pipeline,near-copy,84.0,76.0,98.4,96.0,88.6,62.4,96.2
+OCR pipeline,new shop,67.0,51.6,89.0,87.9,73.9,29.7,88.5
+OCR pipeline,same shop,80.2,55.7,94.7,94.7,81.3,44.3,94.3
+VLM (zero-shot),ALL,80.4,68.6,96.5,91.6,84.3,52.7,91.6
+VLM (zero-shot),near-copy,85.6,84.0,99.2,98.4,91.8,70.4,96.2
+VLM (zero-shot),new shop,70.3,50.5,92.3,93.4,76.6,36.3,85.4
+VLM (zero-shot),same shop,82.4,66.4,96.9,84.0,82.4,47.3,91.4

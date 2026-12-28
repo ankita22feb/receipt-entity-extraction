@@ -1,0 +1,11 @@
+decision,evidence,rule (set before),result,outcome
+OCR model,"4 PaddleOCR models, 8 val receipts","most words read exactly, no lost spaces","en PP-OCRv5 mobile: 88.3% words, 0% lines without spaces",chosen
+BiLSTM vs BiLSTM + LR,"validation, 3 seeds",higher all fields,BiLSTM + LR,chosen (test: significantly better than either alone)
+LayoutLMv3: company swap / lower-case,"validation, 3 seeds",mean all fields ≥ 88.2,87.2 / 87.6,not kept
+"Model 3 parts (CNN, attention)","validation ablation, 3 seeds",+0.5 all fields per part,−0.4 to +0.3,no part kept as an improvement
+Model 3 + LR,validation,≥ BiLSTM + LR + 0.5 (87.4),87.3,not kept
+Photo clean-up,"Test D, 20 val receipts",higher all fields,full 72.5 = deskew 72.5 (tie),"deskew only (tie-break: simpler, ~50× faster)"
+OCR digit fix,"63 val receipts, OCR text","all fields up, no field down",+1.2 (ADDRESS +4.7),kept
+Train on OCR text,val OCR + val dataset text,"+0.5 on OCR, ≤ 0.5 drop on clean text",+1.6 / −0.4,"kept (test: +0.7, CI excludes 0)"
+VLM prompt,63 val receipts,higher all fields,A 81.3 vs B 82.1,prompt B
+App model,test bootstrap,fastest CPU model not significantly worse,"VLM +2.3 [+0.07, +4.54] but needs a GPU",CPU pipeline; VLM = optional GPU mode

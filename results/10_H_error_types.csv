@@ -1,0 +1,5 @@
+type,fields,share of all 252 val fields (%)
+A: typo in official answer,3,1.2
+B: problem in input text / receipt,2,0.8
+C: labelling convention,7,2.8
+D: genuinely hard (model),1,0.4
