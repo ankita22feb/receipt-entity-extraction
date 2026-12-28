@@ -1,0 +1,68 @@
+{
+ "X51005230605.jpg": {
+  "entities": {
+   "COMPANY": "PETRON BKT LANJAN SB",
+   "ADDRESS": "KM 458.4 BKT LANJAN UTARA, L/RAYA UTARA SELATAN,SG BULOH 47000 SUNGAI BUL",
+   "DATE": "01/02/2018",
+   "TOTAL": "4.90"
+  },
+  "shop": "PETRON BKT LANJAN SB",
+  "group": "new shop",
+  "split": "test"
+ },
+ "X51005337877.jpg": {
+  "entities": {
+   "COMPANY": "UROKO JAPANESE CUISINE SDN BHD",
+   "ADDRESS": "22A-1, JALAN 17/54, SECTION 17, 46400 PETALING JAYA, SELANGOR.",
+   "DATE": "20/03/2018",
+   "TOTAL": "53.00"
+  },
+  "shop": "UROKO JAPANESE CUISINE",
+  "group": "same shop",
+  "split": "test"
+ },
+ "X00016469670.jpg": {
+  "entities": {
+   "COMPANY": "OJC MARKETING SDN BHD",
+   "ADDRESS": "NO 2 & 4, JALAN BAYU 4, BANDAR SERI ALAM, B1750 MASAI, JOHOR",
+   "DATE": "15/01/2019",
+   "TOTAL": "193.00"
+  },
+  "shop": "OJC MARKETING",
+  "group": "new shop",
+  "split": "test"
+ },
+ "X51005230621.jpg": {
+  "entities": {
+   "COMPANY": "SIN LIANHAP SDN BHD",
+   "ADDRESS": "LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR.",
+   "DATE": "05/02/2018",
+   "TOTAL": "7.30"
+  },
+  "shop": "SIN LIANHAP",
+  "group": "new shop",
+  "split": "test"
+ },
+ "X00016469671.jpg": {
+  "entities": {
+   "COMPANY": "OJC MARKETING SDN BHD",
+   "ADDRESS": "NO 2 & 4, JALAN BAYU 4, BANDAR SERI ALAM, 81750 MASAI, JOHOR",
+   "DATE": "02/01/2019",
+   "TOTAL": "170.00"
+  },
+  "shop": "OJC MARKETING",
+  "group": "new shop",
+  "split": "test"
+ },
+ "X51005230648.jpg": {
+  "entities": {
+   "COMPANY": "CROSS CHANNEL NETWORK SDN. BHD.",
+   "ADDRESS": "47, JALAN MERANTI 1, SEK. 3, BANDAR UTAMA BATANG KALI, 44300 BATANG KALI, SELANGOR.",
+   "DATE": "29/01/2018",
+   "TOTAL": "6.35"
+  },
+  "shop": "CROSS CHANNEL NETWORK",
+  "group": "new shop",
+  "split": "test"
+ }
+}

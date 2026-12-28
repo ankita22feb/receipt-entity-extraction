@@ -1,15 +1,12 @@
-transformers
-datasets
-accelerate
-seqeval
-scikit-learn
-pytorch-crf
-opencv-python
-easyocr
-streamlit
-pandas
-numpy
-matplotlib
-pillow
-rapidfuzz
-ipykernel
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0
+streamlit==1.68.0
+numpy==2.3.5
+pandas==3.1.2
+scikit-learn==1.10.0
+joblib==1.6.0
+rapidfuzz==4.0.1
+pytorch-crf==0.7.2
+paddlepaddle==3.3.1
+paddleocr==3.8.0
+opencv-python-headless==5.1.0.95

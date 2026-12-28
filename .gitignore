@@ -6,7 +6,6 @@ __pycache__/
 
 # Data and models (too large / not ours to share)
 data/
-models/
 *.zip
 
 # Editor / OS files
@@ -15,3 +14,10 @@ models/
 Thumbs.db
 kaggle_upload/
 testD_images/
+
+# models folder ignored, except the files the app needs
+models/*
+!models/bilstm_ocrtrained_seed42.pt
+!models/bilstm_ocrtrained_seed1.pt
+!models/bilstm_ocrtrained_seed2.pt
+!models/lr_lines_ocr.joblib

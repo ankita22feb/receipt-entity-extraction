@@ -1,0 +1,15 @@
+transformers
+datasets
+accelerate
+seqeval
+scikit-learn
+pytorch-crf
+opencv-python
+easyocr
+streamlit
+pandas
+numpy
+matplotlib
+pillow
+rapidfuzz
+ipykernel
